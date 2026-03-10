@@ -1,0 +1,10 @@
+{
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "maven.terminal.favorites": [
+    {
+      "command": "clean install",
+      "alias": "Clean and Install"
+    }
+  ],
+  "javafx.sceneBuilder.path": "C:\\Users\\Taha\\AppData\\Local\\SceneBuilder\\SceneBuilder.exe"
+}
