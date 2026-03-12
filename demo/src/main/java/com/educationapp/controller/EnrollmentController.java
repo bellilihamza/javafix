@@ -8,6 +8,8 @@ import com.educationapp.service.EnrollmentService;
 import com.educationapp.service.UserService;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
@@ -22,6 +24,7 @@ public class EnrollmentController implements Initializable {
 
     @FXML private ComboBox<User> studentCombo;
     @FXML private ComboBox<Course> courseCombo;
+    @FXML private TextField searchField;
     @FXML private TableView<Enrollment> enrollmentTable;
     @FXML private TableColumn<Enrollment, Integer> colId;
     @FXML private TableColumn<Enrollment, String> colStudent;
@@ -31,6 +34,8 @@ public class EnrollmentController implements Initializable {
     private EnrollmentService enrollmentService = new EnrollmentService();
     private UserService userService = new UserService();
     private CourseService courseService = new CourseService();
+    private ObservableList<Enrollment> masterData = FXCollections.observableArrayList();
+    private FilteredList<Enrollment> filteredData;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -50,6 +55,22 @@ public class EnrollmentController implements Initializable {
             @Override public Course fromString(String s) { return null; }
         });
 
+        // Setup filtered list
+        filteredData = new FilteredList<>(masterData, p -> true);
+        SortedList<Enrollment> sortedData = new SortedList<>(filteredData);
+        sortedData.comparatorProperty().bind(enrollmentTable.comparatorProperty());
+        enrollmentTable.setItems(sortedData);
+
+        // Search listener
+        searchField.textProperty().addListener((obs, oldVal, newVal) -> {
+            filteredData.setPredicate(enrollment -> {
+                if (newVal == null || newVal.isEmpty()) return true;
+                String lower = newVal.toLowerCase();
+                return enrollment.getStudentName().toLowerCase().contains(lower)
+                    || enrollment.getCourseTitle().toLowerCase().contains(lower);
+            });
+        });
+
         loadDropdowns();
         loadEnrollments();
     }
@@ -63,8 +84,7 @@ public class EnrollmentController implements Initializable {
     }
 
     private void loadEnrollments() {
-        ObservableList<Enrollment> list = FXCollections.observableArrayList(enrollmentService.getAllEnrollments());
-        enrollmentTable.setItems(list);
+        masterData.setAll(enrollmentService.getAllEnrollments());
     }
 
     @FXML

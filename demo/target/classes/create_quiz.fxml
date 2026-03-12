@@ -4,73 +4,89 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="10" xmlns="http://javafx.com/javafx/17"
+<VBox styleClass="page-container" xmlns="http://javafx.com/javafx/17"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.educationapp.controller.CreateQuizController">
-    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+      fx:controller="com.educationapp.controller.CreateQuizController"
+      stylesheets="@style.css">
 
-    <Label text="Créer un Quiz" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <Label text="📝 Créer un Quiz" styleClass="page-title"/>
 
     <!-- Step 1: Create quiz -->
     <TitledPane text="1. Nouveau Quiz" collapsible="false">
-        <GridPane hgap="10" vgap="8">
-            <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
-            <Label text="Cours :" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-            <ComboBox fx:id="courseCombo" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="200"/>
-            <Label text="Titre du quiz :" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-            <TextField fx:id="quizTitleField" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="200"/>
-            <Button text="Créer Quiz" onAction="#handleCreateQuiz"
-                    style="-fx-background-color: #4CAF50; -fx-text-fill: white;"
+        <GridPane styleClass="form-grid" hgap="12" vgap="10">
+            <Label text="Cours" styleClass="form-label"
+                   GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="courseCombo" promptText="Sélectionner un cours..."
+                      GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="220"/>
+
+            <Label text="Titre du quiz" styleClass="form-label"
+                   GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="quizTitleField" promptText="Ex: Quiz Chapitre 1"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="220"/>
+
+            <Button text="✓ Créer Quiz" onAction="#handleCreateQuiz"
+                    styleClass="button, btn-success"
                     GridPane.columnIndex="1" GridPane.rowIndex="2"/>
         </GridPane>
     </TitledPane>
 
-    <!-- Step 2: Add questions to selected quiz -->
+    <!-- Step 2: Add questions -->
     <TitledPane fx:id="questionPane" text="2. Ajouter une Question" collapsible="false">
-        <VBox spacing="8">
-            <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+        <VBox spacing="10">
             <Label fx:id="selectedQuizLabel" text="Quiz sélectionné : (aucun)"
-                   style="-fx-font-style: italic;"/>
-            <Label text="Question :"/>
-            <TextArea fx:id="questionField" prefHeight="60" wrapText="true"/>
-            <GridPane hgap="10" vgap="5">
-                <Label text="Réponse A :" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                <TextField fx:id="ans1Field" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="180"/>
-                <RadioButton fx:id="ans1Radio" text="Correcte" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                   style="-fx-font-style: italic; -fx-text-fill: #6c757d;"/>
+            <Label text="Question" styleClass="form-label"/>
+            <TextArea fx:id="questionField" promptText="Saisir la question..."
+                      prefHeight="60" wrapText="true"/>
+            <GridPane styleClass="form-grid" hgap="12" vgap="8">
+                <Label text="Réponse A" styleClass="form-label"
+                       GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="ans1Field" promptText="Réponse A"
+                           GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="200"/>
+                <RadioButton fx:id="ans1Radio" text="Correcte"
+                             GridPane.columnIndex="2" GridPane.rowIndex="0"/>
 
-                <Label text="Réponse B :" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                <TextField fx:id="ans2Field" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="180"/>
-                <RadioButton fx:id="ans2Radio" text="Correcte" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <Label text="Réponse B" styleClass="form-label"
+                       GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="ans2Field" promptText="Réponse B"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="200"/>
+                <RadioButton fx:id="ans2Radio" text="Correcte"
+                             GridPane.columnIndex="2" GridPane.rowIndex="1"/>
 
-                <Label text="Réponse C :" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-                <TextField fx:id="ans3Field" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="180"/>
-                <RadioButton fx:id="ans3Radio" text="Correcte" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                <Label text="Réponse C" styleClass="form-label"
+                       GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="ans3Field" promptText="Réponse C"
+                           GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="200"/>
+                <RadioButton fx:id="ans3Radio" text="Correcte"
+                             GridPane.columnIndex="2" GridPane.rowIndex="2"/>
 
-                <Label text="Réponse D :" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
-                <TextField fx:id="ans4Field" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="180"/>
-                <RadioButton fx:id="ans4Radio" text="Correcte" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                <Label text="Réponse D" styleClass="form-label"
+                       GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <TextField fx:id="ans4Field" promptText="Réponse D"
+                           GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="200"/>
+                <RadioButton fx:id="ans4Radio" text="Correcte"
+                             GridPane.columnIndex="2" GridPane.rowIndex="3"/>
             </GridPane>
-            <HBox spacing="10">
-                <Button text="Ajouter Question" onAction="#handleAddQuestion"
-                        style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
-            </HBox>
+            <Button text="➕ Ajouter Question" onAction="#handleAddQuestion"
+                    styleClass="button, btn-info"/>
         </VBox>
     </TitledPane>
 
     <!-- Quiz list -->
-    <TableView fx:id="quizTable" prefHeight="200">
+    <TableView fx:id="quizTable" prefHeight="180" VBox.vgrow="ALWAYS">
         <columns>
-            <TableColumn fx:id="colQuizId" text="ID" prefWidth="40"/>
-            <TableColumn fx:id="colQuizTitle" text="Titre" prefWidth="180"/>
-            <TableColumn fx:id="colQuizCourse" text="Cours" prefWidth="160"/>
+            <TableColumn fx:id="colQuizId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colQuizTitle" text="Titre" prefWidth="200"/>
+            <TableColumn fx:id="colQuizCourse" text="Cours" prefWidth="180"/>
         </columns>
     </TableView>
 
     <HBox spacing="10">
-        <Button text="Supprimer Quiz" onAction="#handleDeleteQuiz"
-                style="-fx-background-color: #f44336; -fx-text-fill: white;"/>
-        <Button text="Actualiser" onAction="#handleRefresh"/>
+        <Button text="✕ Supprimer Quiz" onAction="#handleDeleteQuiz"
+                styleClass="button, btn-danger"/>
+        <Button text="↻ Actualiser" onAction="#handleRefresh"
+                styleClass="button"/>
     </HBox>
 
-    <Label fx:id="messageLabel" style="-fx-text-fill: green;"/>
+    <Label fx:id="messageLabel" styleClass="message-success"/>
 </VBox>

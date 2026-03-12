@@ -11,8 +11,10 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
         Parent root = FXMLLoader.load(getClass().getResource("/login.fxml"));
-        primaryStage.setTitle("Connexion");
-        primaryStage.setScene(new Scene(root, 400, 300));
+        Scene scene = new Scene(root, 500, 420);
+        scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
+        primaryStage.setTitle("Connexion - Éducation App");
+        primaryStage.setScene(scene);
         primaryStage.show();
     }
 

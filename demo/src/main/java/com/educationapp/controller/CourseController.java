@@ -8,23 +8,26 @@ import com.educationapp.service.UserService;
 import com.educationapp.util.SessionManager;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 
 public class CourseController implements Initializable {
 
-    @FXML private GridPane formPane;
+    @FXML private VBox formPane;
     @FXML private HBox buttonPane;
     @FXML private TextField titleField;
     @FXML private TextArea descriptionField;
     @FXML private ComboBox<String> teacherField;
+    @FXML private TextField searchField;
     @FXML private TableView<Course> courseTable;
     @FXML private TableColumn<Course, Integer> colId;
     @FXML private TableColumn<Course, String> colTitle;
@@ -35,6 +38,8 @@ public class CourseController implements Initializable {
     private CourseService courseService = new CourseService();
     private UserService userService = new UserService();
     private EnrollmentService enrollmentService = new EnrollmentService();
+    private ObservableList<Course> masterData = FXCollections.observableArrayList();
+    private FilteredList<Course> filteredData;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -46,12 +51,31 @@ public class CourseController implements Initializable {
         User currentUser = SessionManager.getInstance().getCurrentUser();
         boolean isStudent = currentUser != null && "etudiant".equalsIgnoreCase(currentUser.getRole());
 
+        // Setup filtered list
+        filteredData = new FilteredList<>(masterData, p -> true);
+        SortedList<Course> sortedData = new SortedList<>(filteredData);
+        sortedData.comparatorProperty().bind(courseTable.comparatorProperty());
+        courseTable.setItems(sortedData);
+
+        // Search listener
+        searchField.textProperty().addListener((obs, oldVal, newVal) -> {
+            filteredData.setPredicate(course -> {
+                if (newVal == null || newVal.isEmpty()) return true;
+                String lower = newVal.toLowerCase();
+                return course.getTitle().toLowerCase().contains(lower)
+                    || (course.getDescription() != null && course.getDescription().toLowerCase().contains(lower))
+                    || course.getTeacher().toLowerCase().contains(lower);
+            });
+        });
+
         if (isStudent) {
             // Hide add/edit/delete form for students
             formPane.setVisible(false);
             formPane.setManaged(false);
             buttonPane.setVisible(false);
             buttonPane.setManaged(false);
+            searchField.setVisible(false);
+            searchField.setManaged(false);
         } else {
             loadProfesseurs();
             courseTable.getSelectionModel().selectedItemProperty().addListener((obs, old, selected) -> {
@@ -77,13 +101,11 @@ public class CourseController implements Initializable {
 
     private void loadCourses() {
         User currentUser = SessionManager.getInstance().getCurrentUser();
-        ObservableList<Course> list;
         if (currentUser != null && "etudiant".equalsIgnoreCase(currentUser.getRole())) {
-            list = FXCollections.observableArrayList(enrollmentService.getCoursesByStudent(currentUser.getId()));
+            masterData.setAll(enrollmentService.getCoursesByStudent(currentUser.getId()));
         } else {
-            list = FXCollections.observableArrayList(courseService.getAllCourses());
+            masterData.setAll(courseService.getAllCourses());
         }
-        courseTable.setItems(list);
     }
 
     @FXML

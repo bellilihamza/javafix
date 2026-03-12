@@ -4,25 +4,34 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="15" alignment="CENTER" xmlns="http://javafx.com/javafx/17"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.educationapp.controller.LoginController"
-      prefWidth="350" prefHeight="250">
-    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+<StackPane styleClass="login-container" xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.educationapp.controller.LoginController"
+           stylesheets="@style.css"
+           prefWidth="500" prefHeight="420">
 
-    <Label text="Connexion" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+    <VBox styleClass="login-card" maxWidth="380" maxHeight="380" alignment="CENTER" spacing="16">
+        
+        <!-- Icon / Title -->
+        <Label text="🎓" style="-fx-font-size: 40px;"/>
+        <Label text="Éducation App" styleClass="login-title"/>
+        <Label text="Connectez-vous pour continuer" styleClass="login-subtitle"/>
 
-    <GridPane hgap="10" vgap="12" alignment="CENTER">
-        <Label text="Email :" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-        <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="180"/>
+        <GridPane hgap="12" vgap="14" alignment="CENTER">
+            <Label text="Email" styleClass="form-label"
+                   GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="emailField" promptText="votre@email.com"
+                       GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="200"/>
 
-        <Label text="Mot de passe :" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-        <PasswordField fx:id="passwordField" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="180"/>
-    </GridPane>
+            <Label text="Mot de passe" styleClass="form-label"
+                   GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <PasswordField fx:id="passwordField" promptText="••••••••"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="200"/>
+        </GridPane>
 
-    <Button text="Se connecter" onAction="#handleLogin"
-            style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 13px;"
-            prefWidth="150"/>
+        <Button text="Se connecter" onAction="#handleLogin"
+                styleClass="button, btn-primary" prefWidth="200" prefHeight="38"/>
 
-    <Label fx:id="errorLabel" style="-fx-text-fill: red;"/>
-</VBox>
+        <Label fx:id="errorLabel" styleClass="message-error"/>
+    </VBox>
+</StackPane>

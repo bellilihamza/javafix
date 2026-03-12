@@ -39,8 +39,10 @@ public class LoginController {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/main.fxml"));
                 Parent root = loader.load();
                 Stage stage = (Stage) emailField.getScene().getWindow();
-                stage.setTitle("Application Éducation & Apprentissage");
-                stage.setScene(new Scene(root, 750, 600));
+                Scene scene = new Scene(root, 850, 650);
+                scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
+                stage.setTitle("Éducation App");
+                stage.setScene(scene);
                 stage.show();
             } catch (Exception e) {
                 errorLabel.setText("Erreur chargement : " + e.getMessage());

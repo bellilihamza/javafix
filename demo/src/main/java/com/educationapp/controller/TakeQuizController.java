@@ -70,9 +70,9 @@ public class TakeQuizController implements Initializable {
         int qNum = 1;
         for (Question question : currentQuiz.getQuestions()) {
             VBox qBox = new VBox(6);
-            qBox.setStyle("-fx-border-color: #cccccc; -fx-border-radius: 5; -fx-padding: 8;");
+            qBox.getStyleClass().add("question-box");
             Label qLabel = new Label(qNum + ". " + question.getQuestionText());
-            qLabel.setStyle("-fx-font-weight: bold;");
+            qLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: #1b2838;");
             qLabel.setWrapText(true);
             qBox.getChildren().add(qLabel);
 

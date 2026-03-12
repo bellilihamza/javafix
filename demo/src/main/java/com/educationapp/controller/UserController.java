@@ -4,6 +4,8 @@ import com.educationapp.model.User;
 import com.educationapp.service.UserService;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
@@ -16,6 +18,7 @@ public class UserController implements Initializable {
 
     @FXML private TextField nameField;
     @FXML private TextField emailField;
+    @FXML private TextField searchField;
     @FXML private PasswordField passwordField;
     @FXML private ComboBox<String> roleCombo;
     @FXML private TableView<User> userTable;
@@ -26,6 +29,8 @@ public class UserController implements Initializable {
     @FXML private Label messageLabel;
 
     private UserService userService = new UserService();
+    private ObservableList<User> masterData = FXCollections.observableArrayList();
+    private FilteredList<User> filteredData;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -34,6 +39,24 @@ public class UserController implements Initializable {
         colName.setCellValueFactory(new PropertyValueFactory<>("name"));
         colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
         colRole.setCellValueFactory(new PropertyValueFactory<>("role"));
+
+        // Setup filtered list
+        filteredData = new FilteredList<>(masterData, p -> true);
+        SortedList<User> sortedData = new SortedList<>(filteredData);
+        sortedData.comparatorProperty().bind(userTable.comparatorProperty());
+        userTable.setItems(sortedData);
+
+        // Search listener
+        searchField.textProperty().addListener((obs, oldVal, newVal) -> {
+            filteredData.setPredicate(user -> {
+                if (newVal == null || newVal.isEmpty()) return true;
+                String lower = newVal.toLowerCase();
+                return user.getName().toLowerCase().contains(lower)
+                    || user.getEmail().toLowerCase().contains(lower)
+                    || user.getRole().toLowerCase().contains(lower);
+            });
+        });
+
         loadUsers();
 
         // Fill fields when a row is selected
@@ -48,8 +71,7 @@ public class UserController implements Initializable {
     }
 
     private void loadUsers() {
-        ObservableList<User> list = FXCollections.observableArrayList(userService.getAllUsers());
-        userTable.setItems(list);
+        masterData.setAll(userService.getAllUsers());
     }
 
     @FXML
